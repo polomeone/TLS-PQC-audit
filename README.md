@@ -24,8 +24,8 @@ A lightweight CLI and web auditing tool to inspect TLS 1.3 configurations for **
 Requires Python 3.10+ and `openssl` 3.2+ (for hybrid ML-KEM support).
 
 ```bash
-git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
-cd TSL-PQC-audit
+git clone [https://github.com/polomeone/TLS-PQC-audit.git](https://github.com/polomeone/TLS-PQC-audit.git)
+cd TLS-PQC-audit
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -64,8 +64,8 @@ The web interface will be available at `http://127.0.0.1:8080`.
 ### Self-Hosting with Docker
 
 ```bash
-git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
-cd TSL-PQC-audit
+git clone [https://github.com/polomeone/TLS-PQC-audit.git](https://github.com/polomeone/TLS-PQC-audit.git)
+cd TLS-PQC-audit
 docker build -t pqc-audit .
 docker run -d --name pqc-web --restart unless-stopped -p 127.0.0.1:8080:8080 pqc-audit
 ```
@@ -94,8 +94,8 @@ The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy o
 Требуется Python 3.10+ и `openssl` версии 3.2 или новее (для поддержки гибридного ML-KEM).
 
 ```bash
-git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
-cd TSL-PQC-audit
+git clone [https://github.com/polomeone/TLS-PQC-audit.git](https://github.com/polomeone/TLS-PQC-audit.git)
+cd TLS-PQC-audit
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -134,8 +134,8 @@ python3 web.py
 ### Развёртывание через Docker
 
 ```bash
-git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
-cd TSL-PQC-audit
+git clone [https://github.com/polomeone/TLS-PQC-audit.git](https://github.com/polomeone/TLS-PQC-audit.git)
+cd TLS-PQC-audit
 docker build -t pqc-audit .
 docker run -d --name pqc-web --restart unless-stopped -p 127.0.0.1:8080:8080 pqc-audit
 ```
