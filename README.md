@@ -57,7 +57,7 @@ The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy o
 
 Лёгкий CLI-инструмент и веб-сервис для аудита конфигураций TLS 1.3: проверка готовности к **постквантовой криптографии (ML-KEM)**, поиск устаревающих сертификатов **ECDSA P-256** (к дедлайну отказа в марте 2027 года), оценка размера цепочки сертификатов (риск фрагментации MTU) и проверка поддержки **Encrypted Client Hello (ECH)**.
 
-🔗 **Демо-стенд:** [https://pqc.polome.top](https://pqc.polome.top)
+🔗 **Демо-сайт:** [https://pqc.polome.top](https://pqc.polome.top)
 
 ### Возможности
 
