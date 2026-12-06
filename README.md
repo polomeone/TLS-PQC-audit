@@ -8,7 +8,7 @@
 
 A lightweight CLI and web auditing tool to inspect TLS 1.3 configurations for **Post-Quantum Cryptography (ML-KEM)** readiness, legacy **ECDSA P-256** certificates (ahead of the March 2027 deprecation deadline), certificate chain MTU overhead, and **Encrypted Client Hello (ECH)** support.
 
-🔗 **Live Demo:** [https://pqc.polome.top](https://pqc.polome.top)
+🔗 **Live Site:** [https://pqc.polome.top](https://pqc.polome.top)
 
 ### Features
 
@@ -18,6 +18,19 @@ A lightweight CLI and web auditing tool to inspect TLS 1.3 configurations for **
 * **Encrypted Client Hello (ECH) Probe:** Queries DNS `HTTPS` (Type 65) records for `ech` / `echconfig` parameters and tests TLS ECH / GREASE acceptance.
 * **Flexible CLI Modes:** Supports interactive mode, single/multiple targets, file input (`-f`), stdin pipes, and automatic subdomain discovery via `crt.sh` (`-s`).
 * **Hardened Web UI & API:** Includes SSRF protection (blocks private/loopback IP ranges), per-IP rate limiting, and concurrency semaphores.
+
+### Local Setup (Without Docker)
+
+Requires Python 3.10+ and `openssl` 3.2+ (for hybrid ML-KEM support).
+
+```bash
+git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
+cd TSL-PQC-audit
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
 ### CLI Usage
 
@@ -39,6 +52,14 @@ python3 pqc_audit.py -s example.com
 # Save JSON report to a custom path and skip ECH probe for faster scanning
 python3 pqc_audit.py -f domains.txt -o report.json --no-ech
 ```
+
+### Running Web UI Locally
+
+```bash
+python3 web.py
+```
+
+The web interface will be available at `http://127.0.0.1:8080`.
 
 ### Self-Hosting with Docker
 
@@ -68,6 +89,19 @@ The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy o
 * **Гибкие режимы CLI:** интерактивное меню, проверка одного или нескольких доменов, загрузка списком из файла (`-f`), чтение из `stdin` и поиск поддоменов через `crt.sh` (`-s`).
 * **Защищённый веб-интерфейс и API:** встроенная защита от SSRF (блокировка локальных и приватных IP-диапазонов), ограничение частоты запросов по IP (rate limit) и семафор на одновременные проверки.
 
+### Локальная установка (без Docker)
+
+Требуется Python 3.10+ и `openssl` версии 3.2 или новее (для поддержки гибридного ML-KEM).
+
+```bash
+git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
+cd TSL-PQC-audit
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
 ### Запуск из командной строки (CLI)
 
 ```bash
@@ -88,6 +122,14 @@ python3 pqc_audit.py -s example.com
 # Сохранение JSON-отчёта в указанный файл и быстрый скан без проверки ECH
 python3 pqc_audit.py -f domains.txt -o report.json --no-ech
 ```
+
+### Локальный запуск веб-интерфейса
+
+```bash
+python3 web.py
+```
+
+Веб-интерфейс откроется по адресу `http://127.0.0.1:8080`.
 
 ### Развёртывание через Docker
 
