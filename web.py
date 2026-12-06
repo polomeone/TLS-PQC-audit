@@ -98,7 +98,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <div class="box">
   <div class="header">
     <h1>TLS Post-Quantum, P-256 & ECH Auditor</h1>
-    <a class="gh-link" href="https://github.com/polomeone/TSL-PQC-audit" target="_blank" rel="noopener">GitHub / CLI ↗</a>
+    <a class="gh-link" href="https://github.com/polomeone/TLS-PQC-audit" target="_blank" rel="noopener">GitHub / CLI ↗</a>
   </div>
   <p class="sub">Check ML-KEM-768 post-quantum key exchange, legacy ECDSA P-256 certificates (March 2027 deadline), and Encrypted Client Hello.</p>
 
