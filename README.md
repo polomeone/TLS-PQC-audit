@@ -28,9 +28,17 @@ python3 pqc_audit.py google.com github.com
 ### Self-Hosting with Docker
 
 ```bash
-git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
-cd TSL-PQC-audit
-docker compose up -d --build
+# Single domain
+python3 pqc_audit.py crypto.cloudflare.com
+
+# Multiple domains at once
+python3 pqc_audit.py google.com github.com cloudflare.com
+
+# Batch scan from a text file (one domain per line)
+python3 pqc_audit.py -f domains.txt
+
+# Output raw JSON (useful for automation and CI/CD)
+python3 pqc_audit.py crypto.cloudflare.com --json
 ```
 
 The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy or Nginx with TLS 1.3 and `P-384` certificates.
@@ -51,11 +59,20 @@ The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy o
 * **Проверка Encrypted Client Hello (ECH):** запрашивает DNS-записи типа `HTTPS` (Type 65) на наличие параметров `ech` / `echconfig` и проверяет поддержку ECH / GREASE со стороны сервера.
 * **Защищённый веб-интерфейс и API:** встроенная защита от SSRF (блокировка локальных и приватных IP-диапазонов), ограничение частоты запросов по IP (rate limit) и семафор на одновременные проверки.
 
-### Запуск из командной строки (CLI)
+## Запуск из командной строки (CLI)
 
 ```bash
+# Проверка одного домена
 python3 pqc_audit.py crypto.cloudflare.com
-python3 pqc_audit.py google.com github.com
+
+# Проверка нескольких доменов сразу
+python3 pqc_audit.py google.com github.com cloudflare.com
+
+# Массовая проверка списком из файла (по одному домену на строку)
+python3 pqc_audit.py -f domains.txt
+
+# Вывод результата в формате JSON (для скриптов и автоматизации)
+python3 pqc_audit.py crypto.cloudflare.com --json
 ```
 
 ### Развёртывание через Docker
