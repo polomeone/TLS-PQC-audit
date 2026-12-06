@@ -16,29 +16,37 @@ A lightweight CLI and web auditing tool to inspect TLS 1.3 configurations for **
 * **Certificate Curve Audit:** Inspects the full certificate chain (`Leaf → Intermediate → Root`) to flag `ECDSA P-256` keys and verify migration to `P-384` / `RSA`.
 * **Handshake MTU Risk Analysis:** Calculates total certificate chain size in bytes to warn about potential initial congestion window (`initcwnd`) fragmentation overhead.
 * **Encrypted Client Hello (ECH) Probe:** Queries DNS `HTTPS` (Type 65) records for `ech` / `echconfig` parameters and tests TLS ECH / GREASE acceptance.
+* **Flexible CLI Modes:** Supports interactive mode, single/multiple targets, file input (`-f`), stdin pipes, and automatic subdomain discovery via `crt.sh` (`-s`).
 * **Hardened Web UI & API:** Includes SSRF protection (blocks private/loopback IP ranges), per-IP rate limiting, and concurrency semaphores.
 
 ### CLI Usage
 
 ```bash
+# Interactive mode (menu selection)
+python3 pqc_audit.py
+
+# Single or multiple domains
 python3 pqc_audit.py crypto.cloudflare.com
-python3 pqc_audit.py google.com github.com
+python3 pqc_audit.py google.com github.com cloudflare.com
+
+# Batch scan from a text file (one domain per line) or stdin pipe
+python3 pqc_audit.py -f domains.txt
+cat domains.txt | python3 pqc_audit.py
+
+# Discover and audit subdomains via crt.sh
+python3 pqc_audit.py -s example.com
+
+# Save JSON report to a custom path and skip ECH probe for faster scanning
+python3 pqc_audit.py -f domains.txt -o report.json --no-ech
 ```
 
 ### Self-Hosting with Docker
 
 ```bash
-# Single domain
-python3 pqc_audit.py crypto.cloudflare.com
-
-# Multiple domains at once
-python3 pqc_audit.py google.com github.com cloudflare.com
-
-# Batch scan from a text file (one domain per line)
-python3 pqc_audit.py -f domains.txt
-
-# Output raw JSON (useful for automation and CI/CD)
-python3 pqc_audit.py crypto.cloudflare.com --json
+git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
+cd TSL-PQC-audit
+docker build -t pqc-audit .
+docker run -d --name pqc-web --restart unless-stopped -p 127.0.0.1:8080:8080 pqc-audit
 ```
 
 The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy or Nginx with TLS 1.3 and `P-384` certificates.
@@ -57,22 +65,28 @@ The FastAPI service listens on `127.0.0.1:8080` and can be placed behind Caddy o
 * **Аудит кривых сертификатов:** проверяет всю цепочку (`Leaf → Intermediate → Root`) на наличие ключей `ECDSA P-256` и подтверждает переход на `P-384` / `RSA`.
 * **Анализ риска MTU при рукопожатии:** подсчитывает общий вес цепочки сертификатов в байтах и предупреждает о возможном выходе за пределы начального окна передачи (`initcwnd`).
 * **Проверка Encrypted Client Hello (ECH):** запрашивает DNS-записи типа `HTTPS` (Type 65) на наличие параметров `ech` / `echconfig` и проверяет поддержку ECH / GREASE со стороны сервера.
+* **Гибкие режимы CLI:** интерактивное меню, проверка одного или нескольких доменов, загрузка списком из файла (`-f`), чтение из `stdin` и поиск поддоменов через `crt.sh` (`-s`).
 * **Защищённый веб-интерфейс и API:** встроенная защита от SSRF (блокировка локальных и приватных IP-диапазонов), ограничение частоты запросов по IP (rate limit) и семафор на одновременные проверки.
 
-## Запуск из командной строки (CLI)
+### Запуск из командной строки (CLI)
 
 ```bash
-# Проверка одного домена
-python3 pqc_audit.py crypto.cloudflare.com
+# Интерактивный режим (выбор режима в меню)
+python3 pqc_audit.py
 
-# Проверка нескольких доменов сразу
+# Проверка одного или нескольких доменов
+python3 pqc_audit.py crypto.cloudflare.com
 python3 pqc_audit.py google.com github.com cloudflare.com
 
-# Массовая проверка списком из файла (по одному домену на строку)
+# Массовая проверка списком из файла или через pipe
 python3 pqc_audit.py -f domains.txt
+cat domains.txt | python3 pqc_audit.py
 
-# Вывод результата в формате JSON (для скриптов и автоматизации)
-python3 pqc_audit.py crypto.cloudflare.com --json
+# Поиск и проверка поддоменов через crt.sh
+python3 pqc_audit.py -s example.com
+
+# Сохранение JSON-отчёта в указанный файл и быстрый скан без проверки ECH
+python3 pqc_audit.py -f domains.txt -o report.json --no-ech
 ```
 
 ### Развёртывание через Docker
@@ -80,7 +94,8 @@ python3 pqc_audit.py crypto.cloudflare.com --json
 ```bash
 git clone [https://github.com/polomeone/TSL-PQC-audit.git](https://github.com/polomeone/TSL-PQC-audit.git)
 cd TSL-PQC-audit
-docker compose up -d --build
+docker build -t pqc-audit .
+docker run -d --name pqc-web --restart unless-stopped -p 127.0.0.1:8080:8080 pqc-audit
 ```
 
 Сервис FastAPI слушает порт `127.0.0.1:8080` и легко закрывается реверс-прокси (Caddy или Nginx) с TLS 1.3 и сертификатами `P-384`.
